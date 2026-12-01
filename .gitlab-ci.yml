@@ -50,6 +50,14 @@ variables:
   OPT_IN_TEST_PREVIOUS_MINOR: 1
   OPT_IN_TEST_NEXT_MINOR: 1
   OPT_IN_TEST_NEXT_MAJOR: 1
+  # Drupal 12 is core's main branch. Run its jobs on every push and merge
+  # request, not only by hand.
+  _AUTORUN_NEXT_MAJOR: 'push-and-mr'
+  # These dependencies do not declare Drupal 12 support yet. The next major
+  # jobs install them anyway. The phpunit job needs this too, so it is set
+  # here and not only on the composer job. Menu Item Extras is not listed,
+  # because 3.2.0 already declares Drupal 12.
+  _LENIENT_ALLOW_LIST: 'jsonapi_resources, jsonapi_hypermedia, menu_link_config'
   _CSPELL_WORDS: 'pathmenu, pathuser, fieldsets, Gabilondo'
   # The phpunit binary (_PHPUNIT_CONCURRENT: 0) loads phpunit.xml from the
   # project root. That file is the scaffold config for local and GitHub runs.
@@ -59,10 +67,6 @@ variables:
   # config and needs no extra options. The '-' stops the template copying
   # _PHPUNIT_EXTRA into this variable.
   _RUNTESTS_EXTRA: '-'
-
-composer (next major):
-  variables:
-    _LENIENT_ALLOW_LIST: 'jsonapi_hypermedia, menu_item_extras'
 
 cspell:
   allow_failure: false
