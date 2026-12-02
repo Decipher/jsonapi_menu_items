@@ -114,6 +114,7 @@
 
         <exclude>
             <directory>web/modules/custom/*/tests</directory>
+            <directory>web/modules/custom/*/modules/*/tests</directory>
             <directory suffix=".module">web/modules/custom/*/tests</directory>
             <directory suffix=".install">web/modules/custom/*/tests</directory>
             <file>web/modules/custom/jsonapi_menu_items/rector.php</file>
