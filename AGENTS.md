@@ -133,6 +133,15 @@ Run each tool through its `ahoy` wrapper, never the binary directly:
   - Drupal 11 on PHP 8.3-8.5
   - Drupal 12 on PHP 8.5
 
+A local Drupal 12 build needs the lenient Composer plugin installed globally
+first. Some test-only dependencies do not declare Drupal 12 support yet, and
+`composer.dev.json` lists them under `extra.drupal-lenient`:
+
+```bash
+composer global config --no-plugins allow-plugins.mglaman/composer-drupal-lenient true
+composer global require mglaman/composer-drupal-lenient
+```
+
 ## Important Notes
 
 - The `build/` directory contains the assembled Drupal site
