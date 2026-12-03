@@ -20,7 +20,7 @@ final class FieldFilteringResourceTypeRepository extends ResourceTypeRepository 
   /**
    * {@inheritdoc}
    */
-  protected function getFields(array $field_names, EntityTypeInterface $entity_type, $bundle) {
+  protected function getFields(array $field_names, EntityTypeInterface $entity_type, $bundle): array {
     $fields = parent::getFields($field_names, $entity_type, $bundle);
     unset($fields['excluded_field']);
     if (isset($fields['disabled_field'])) {
