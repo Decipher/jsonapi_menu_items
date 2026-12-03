@@ -13,7 +13,10 @@
 set -eu
 
 major=$(sed -n "s/.*const VERSION = '\([0-9]*\)\..*/\1/p" build/web/core/lib/Drupal.php)
-[ -n "$major" ] || exit 0
+if [ -z "$major" ]; then
+  echo "[lenient-core] Cannot read the Drupal core major from build/web/core/lib/Drupal.php." >&2
+  exit 1
+fi
 
 packages=$(php -r '$json = json_decode(file_get_contents("composer.dev.json"), TRUE); echo implode(" ", $json["extra"]["drupal-lenient"]["allowed-list"] ?? []);')
 
@@ -21,7 +24,7 @@ for package in $packages; do
   directory="build/web/modules/contrib/${package#drupal/}"
   [ -d "$directory" ] || continue
   find "$directory" -name '*.info.yml' -print0 | while IFS= read -r -d '' info; do
-    if grep -q '^core_version_requirement:' "$info" && ! grep -q "^core_version_requirement:.*\^$major" "$info"; then
+    if grep -q '^core_version_requirement:' "$info" && ! grep -Eq "^core_version_requirement:.*\^$major([^0-9]|$)" "$info"; then
       # Keep any quotes around the value. BSD sed reads the flag after -i as a
       # backup suffix, so write a copy and move it into place.
       sed -E "s/^core_version_requirement: *(['\"]?)(.*[^'\"])(['\"]?) *$/core_version_requirement: \1\2 || ^$major\3/" "$info" > "$info.tmp"
