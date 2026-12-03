@@ -40,6 +40,21 @@ final class HypermediaIntegrationTest extends BrowserTestBase {
   ];
 
   /**
+   * {@inheritdoc}
+   */
+  protected function setUp(): void {
+    // jsonapi_hypermedia 1.10.0 finds link providers through annotations only.
+    // Drupal 12 refuses a plugin manager like that, so the module install in
+    // parent::setUp() fails. Attribute discovery is in review, see
+    // https://git.drupalcode.org/project/jsonapi_hypermedia/-/work_items/3599402.
+    // Its attribute class tells whether the installed version has it.
+    if (version_compare(\Drupal::VERSION, '12', '>=') && !class_exists('Drupal\jsonapi_hypermedia\Attribute\JsonapiHypermediaLinkProvider')) {
+      $this->markTestSkipped('jsonapi_hypermedia has no attribute discovery, which Drupal 12 needs.');
+    }
+    parent::setUp();
+  }
+
+  /**
    * Tests the `menu_items` links.
    */
   public function testMenuItemsLinks(): void {

@@ -23,7 +23,9 @@ Submit bug reports and feature suggestions, or track changes in the
 
 ## Requirements
 
-- Drupal 10 or 11
+- Drupal 10 or 11. The module itself is ready for Drupal 12, but
+  JSON:API Resources has no release for Drupal 12 yet, so a Drupal 12 site
+  cannot install it. See [#3599416](https://www.drupal.org/i/3599416).
 - Custom Menu Links (`menu_link_content`, Drupal core)
 - [JSON:API Resources](https://www.drupal.org/project/jsonapi_resources)
 
